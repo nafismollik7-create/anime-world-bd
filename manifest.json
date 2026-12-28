@@ -1,0 +1,9 @@
+{
+  "name": "Anime World BD",
+  "short_name": "Anime BD",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101326",
+  "theme_color": "#5424a8"
+}
