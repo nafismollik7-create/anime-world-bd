@@ -98,5 +98,19 @@ document.getElementById("search").addEventListener("input", display);
 display();
 </script>
 
-</body>
+<script>
+const searchInput = document.getElementById("searchInput");
+
+searchInput.addEventListener("input", function() {
+  const searchText = this.value.toLowerCase();
+
+  document.querySelectorAll(".anime-card").forEach(card => {
+    const animeName = card.innerText.toLowerCase();
+
+    card.style.display = animeName.includes(searchText)
+      ? "block"
+      : "none";
+  });
+});
+</script></body>
 </html>
