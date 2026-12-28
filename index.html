@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anime World BD</title>
+<style>
+body {
+  background: #101326;
+  color: white;
+  font-family: Arial;
+  margin: 0;
+}
+header {
+  background: linear-gradient(120deg,#5424a8,#e44b65);
+  padding: 25px;
+  text-align: center;
+}
+input {
+  padding: 13px;
+  width: 85%;
+  margin: 20px 5%;
+  border-radius: 12px;
+  border: 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 15px;
+}
+.card {
+  background: #222943;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+}
+.poster {
+  font-size: 50px;
+  padding: 15px;
+}
+button {
+  background: #ff7043;
+  border: 0;
+  padding: 10px;
+  border-radius: 10px;
+}
+a {
+  color: white;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍥 Anime World BD</h1>
+<p>Watch Anime • বাংলা ও English</p>
+</header>
+
+<input id="search" placeholder="Search Anime...">
+
+<div class="grid" id="anime"></div>
+
+<script>
+const shows = [
+["Naruto","🍃","https://www.youtube.com/results?search_query=Naruto+official+trailer"],
+["One Piece","🏴‍☠️","https://www.youtube.com/results?search_query=One+Piece+official+trailer"],
+["Demon Slayer","⚔️","https://www.youtube.com/results?search_query=Demon+Slayer+official+trailer"],
+["Spy x Family","🕵️","https://www.youtube.com/results?search_query=Spy+x+Family+official+trailer"],
+["Haikyu","🏐","https://www.youtube.com/results?search_query=Haikyu+official+trailer"],
+["My Hero Academia","💥","https://www.youtube.com/results?search_query=My+Hero+Academia+official+trailer"]
+];
+
+function display() {
+let q = document.getElementById("search").value.toLowerCase();
+
+document.getElementById("anime").innerHTML = shows
+.filter(s => s[0].toLowerCase().includes(q))
+.map(s => `
+<div class="card">
+<div class="poster">${s[1]}</div>
+<h3>${s[0]}</h3>
+<button>
+<a href="${s[2]}" target="_blank">Watch Trailer</a>
+</button>
+</div>
+`).join("");
+}
+
+document.getElementById("search").addEventListener("input", display);
+display();
+</script>
+
+</body>
+</html>
